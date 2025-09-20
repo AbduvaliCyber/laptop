@@ -1,67 +1,61 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(FifaApp());
+  runApp(KompyuterApp());
 }
 
-class FifaApp extends StatelessWidget {
+class KompyuterApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'FIFA Davlatlari',
+      title: 'Kompyuterlar',
       theme: ThemeData(
-        primarySwatch: Colors.green,
+        primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.grey[100],
       ),
-      home: FifaHomePage(),
+      home: KompyuterHomePage(),
     );
   }
 }
 
-class FifaHomePage extends StatefulWidget {
+class KompyuterHomePage extends StatefulWidget {
   @override
-  _FifaHomePageState createState() => _FifaHomePageState();
+  _KompyuterHomePageState createState() => _KompyuterHomePageState();
 }
 
-class _FifaHomePageState extends State<FifaHomePage> {
-  // 🌍 Davlatlar ro‘yxati
-  List<Map<String, String>> davlatlar = [
+class _KompyuterHomePageState extends State<KompyuterHomePage> {
+  // 💻 Kompyuter markalari ro‘yxati
+  List<Map<String, String>> kompyuterlar = [
     {
-      "nom": "Ispaniya",
-      "rasm": "https://flagcdn.com/w320/es.png",
-      "info": "Futbol bo‘yicha 2010-yil Jahon chempioni.",
-      "ustoz": "Eng mashhur futbolchi: Sergio Ramos",
+      "nom": "Apple MacBook",
+      "info": "MacOS tizimi asosida ishlaydi. Dizayn va xavfsizlik bilan mashhur.",
+      "ustoz": "Eng mashhur modeli: MacBook Pro",
     },
     {
-      "nom": "Argentina",
-      "rasm": "https://flagcdn.com/w320/ar.png",
-      "info": "2022-yilgi Jahon chempioni.",
-      "ustoz": "Eng mashhur futbolchi: Lionel Messi",
+      "nom": "Dell",
+      "info": "Ishonchliligi va biznes segmentida keng qo‘llanilishi bilan mashhur.",
+      "ustoz": "Eng mashhur seriyasi: XPS",
     },
     {
-      "nom": "Portugaliya",
-      "rasm": "https://flagcdn.com/w320/pt.png",
-      "info": "2016-yilgi Yevropa chempioni.",
-      "ustoz": "Eng mashhur futbolchi: Cristiano Ronaldo",
+      "nom": "HP",
+      "info": "Ko‘p funksiyali va arzon narxlarda mavjud.",
+      "ustoz": "Eng mashhur modeli: HP Pavilion",
     },
     {
-      "nom": "Fransiya",
-      "rasm": "https://flagcdn.com/w320/fr.png",
-      "info": "1998 va 2018-yil Jahon chempioni.",
-      "ustoz": "Eng mashhur futbolchi: Kylian Mbappé",
+      "nom": "Lenovo",
+      "info": "Dunyodagi eng yirik kompyuter ishlab chiqaruvchilardan biri.",
+      "ustoz": "Eng mashhur seriyasi: ThinkPad",
     },
     {
-      "nom": "Germaniya",
-      "rasm": "https://flagcdn.com/w320/de.png",
-      "info": "4 marta Jahon chempioni (1954, 1974, 1990, 2014).",
-      "ustoz": "Eng mashhur futbolchi: Manuel Neuer",
+      "nom": "Asus",
+      "info": "O‘yinchi va professional dizaynerlar uchun kuchli noutbuklar.",
+      "ustoz": "Eng mashhur modeli: ROG Strix",
     },
     {
-      "nom": "O‘zbekiston",
-      "rasm": "https://flagcdn.com/w320/uz.png",
-      "info": "Markaziy Osiyodagi eng faol futbol davlatlaridan biri.",
-      "ustoz": "Eng mashhur futbolchi: Eldor Shomurodov",
+      "nom": "Acer",
+      "info": "Arzon va o‘rtacha narxdagi noutbuklar bilan tanilgan.",
+      "ustoz": "Eng mashhur modeli: Aspire",
     },
   ];
 
@@ -70,7 +64,7 @@ class _FifaHomePageState extends State<FifaHomePage> {
   void _qidiruv() async {
     final natija = await showSearch(
       context: context,
-      delegate: FifaSearchDelegate(davlatlar),
+      delegate: KompyuterSearchDelegate(kompyuterlar),
     );
 
     if (natija != null) {
@@ -84,12 +78,12 @@ class _FifaHomePageState extends State<FifaHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.blue,
         title: Row(
           children: [
-            Icon(Icons.flag, color: Colors.white),
+            Icon(Icons.computer, color: Colors.white),
             SizedBox(width: 8),
-            Text("FIFA Davlatlari"),
+            Text("Kompyuter markalari"),
           ],
         ),
         actions: [
@@ -102,20 +96,15 @@ class _FifaHomePageState extends State<FifaHomePage> {
       body: Center(
         child: tanlangan == null
             ? Text(
-          "Qidiruvdan biror davlatni tanlang 🌍",
+          "Qidiruvdan kompyuterni tanlang 💻",
           style: TextStyle(fontSize: 18, color: Colors.grey[700]),
         )
             : SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Bayroq
-              Image.network(
-                tanlangan!["rasm"]!,
-                width: 150,
-                height: 100,
-                fit: BoxFit.contain,
-              ),
+              // Kompyuter belgisi
+              Icon(Icons.computer, size: 100, color: Colors.blue),
               SizedBox(height: 16),
               // Nom
               Text(
@@ -131,13 +120,13 @@ class _FifaHomePageState extends State<FifaHomePage> {
                 style: TextStyle(fontSize: 18, color: Colors.grey[800]),
               ),
               SizedBox(height: 20),
-              // Eng mashhur futbolchi
+              // Mashhur model
               Text(
                 tanlangan!["ustoz"]!,
                 style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
-                    color: Colors.green),
+                    color: Colors.blue),
               ),
             ],
           ),
@@ -148,10 +137,10 @@ class _FifaHomePageState extends State<FifaHomePage> {
 }
 
 // 🔍 Qidiruv SearchDelegate
-class FifaSearchDelegate extends SearchDelegate {
-  final List<Map<String, String>> davlatlar;
+class KompyuterSearchDelegate extends SearchDelegate {
+  final List<Map<String, String>> kompyuterlar;
 
-  FifaSearchDelegate(this.davlatlar);
+  KompyuterSearchDelegate(this.kompyuterlar);
 
   @override
   List<Widget> buildActions(BuildContext context) {
@@ -177,25 +166,20 @@ class FifaSearchDelegate extends SearchDelegate {
 
   @override
   Widget buildResults(BuildContext context) {
-    final results = davlatlar
+    final results = kompyuterlar
         .where((j) => j["nom"]!.toLowerCase().contains(query.toLowerCase()))
         .toList();
 
     return ListView.builder(
       itemCount: results.length,
       itemBuilder: (context, index) {
-        final davlat = results[index];
+        final komp = results[index];
         return ListTile(
-          leading: Image.network(
-            davlat["rasm"]!,
-            width: 50,
-            height: 30,
-            fit: BoxFit.contain,
-          ),
-          title: Text(davlat["nom"]!),
-          subtitle: Text(davlat["info"]!),
+          leading: Icon(Icons.computer, color: Colors.blue),
+          title: Text(komp["nom"]!),
+          subtitle: Text(komp["info"]!),
           onTap: () {
-            close(context, davlat);
+            close(context, komp);
           },
         );
       },
@@ -204,25 +188,20 @@ class FifaSearchDelegate extends SearchDelegate {
 
   @override
   Widget buildSuggestions(BuildContext context) {
-    final suggestions = davlatlar
+    final suggestions = kompyuterlar
         .where((j) => j["nom"]!.toLowerCase().startsWith(query.toLowerCase()))
         .toList();
 
     return ListView.builder(
       itemCount: suggestions.length,
       itemBuilder: (context, index) {
-        final davlat = suggestions[index];
+        final komp = suggestions[index];
         return ListTile(
-          leading: Image.network(
-            davlat["rasm"]!,
-            width: 40,
-            height: 25,
-            fit: BoxFit.contain,
-          ),
-          title: Text(davlat["nom"]!),
-          subtitle: Text(davlat["info"]!),
+          leading: Icon(Icons.computer, color: Colors.blue),
+          title: Text(komp["nom"]!),
+          subtitle: Text(komp["info"]!),
           onTap: () {
-            query = davlat["nom"]!;
+            query = komp["nom"]!;
             showResults(context);
           },
         );
